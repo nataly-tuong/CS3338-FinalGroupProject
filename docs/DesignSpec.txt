@@ -62,36 +62,60 @@ The Options Menu allows the player to customize the various game settings to the
 At the end of a level, the player will be taken to the Results Screen.  The screen will display each enemy type and how many of them were defeated. Each enemy has a specified value, and each enemy type defeated will multiply that value. Based on the enemies defeated, it will calculate the total score, and a grade of S, A, B, C, D, or F will be shown based on the level's score criteria.
 
 
+\subsection{Level Select and Game Over}
+The proposed Level Select screen shows the stages available to the player.
+If the player's health reaches zero, the Game Over screen appears and the
+player returns to Level Select to try an available stage again.
+
+
 % ---------------------------------------------------------------- GAMEPLAY SYSTEMS
 
 \section{Gameplay Systems}
 
 \subsection{Input System}
-% Keyboard and controller support.
+Godot's Input Map groups keyboard keys and controller buttons into actions
+such as move, jump, attack, use a skill, and pause. Both devices trigger the
+same actions. The game uses the player's saved controls after a remap.
 
 \subsection{Movement System}
-% Player movement, jumping, and collisions.
+The player moves left and right and jumps between platforms. Gravity brings
+the character back down, and collisions keep the player from passing through
+solid terrain. Levels place platforms and obstacles between combat rooms.
 
 \subsection{Combat System}
-% Attacks, hitboxes, damage, and health.
+An attack uses an invisible hitbox to determine what it hits. When an
+attack connects, combat applies damage and updates the affected character's
+health. Skills spend mana as shown on the HUD, and an enemy is defeated when
+its health reaches zero. Enemy contact and environmental hazards can also
+damage the player.
 
 \subsection{Enemy and Boss System}
-% Enemy encounters, minibosses, and bosses.
+Rooms contain enemy encounters that the player clears while moving through
+the level. The mid-boss rewards the player with skills and experience. The
+final boss is the last encounter, and defeating it completes the level and
+opens the Results Screen.
 
 \subsection{Progression System}
-% Experience, skills, upgrades,
-% and level progression.
+Defeating enemies earns experience. Reaching the required amount raises the
+character's level, which can make new skills available. The inventory lets
+the player spend money on eligible skills and upgrades. The game tracks
+completed stages separately from the character's experience level.
 
 \subsection{Scoring System}
-% Track defeated enemies and calculate ranks.
+The game counts the number defeated for each enemy type. At the end of the
+stage, it multiplies each count by that enemy type's point value and adds
+the subtotals. The Results Screen shows the counts, total score, and letter
+grade from S through F using the stage's score thresholds.
 
 \subsection{Graphics and Animation System}
-% Character sprites, backgrounds,
-% and animations.
+Pixel-art sprites are used for the player, enemies, and scenery. Animations
+show actions such as running, jumping, attacking, and taking damage. The
+camera follows the player through the stage.
 
 \subsection{Audio System}
-% Background music and sound effects.
-
+The game plays background music and sound effects for events such as menu
+selections and attacks. The Options Menu lets players adjust master, music,
+sound-effect, and voice volume.
 
 % ---------------------------------------------------------------- DATA STORAGE
 
@@ -132,44 +156,85 @@ TestRail will provide monitoring of the game's testing process. The team will cr
 \section{Packages and Dependencies}
 
 \subsection{Required Software}
-% Godot Engine and required runtime software.
+The proposed Linux build uses Godot 4.6 with the .NET edition, matching
+.NET export templates, and the .NET 8 SDK. The .NET edition supports the
+planned C\# scripts and also runs GDScript. All team members should use
+the same Godot patch release as the container. Docker Engine and the
+Compose plugin run on the host machine.
 
 \subsection{Built-in Engine Libraries}
-% Input, physics, rendering, animation,
-% audio, and JSON functionality.
+Godot provides input mapping, 2D physics and collisions, rendering, animation,
+audio, and tools for reading JSON and configuration files. These features
+come with the engine.
 
 \subsection{External Dependencies}
-% Any additional packages or libraries.
+The .NET SDK restores the Godot C\# project dependencies, including
+\texttt{Godot.NET.Sdk}, from the project's \texttt{.csproj} file. No
+additional game plugin or database package is planned for the base build
+because progress and settings are stored in local files. Git and GitHub,
+Jira, and TestRail support the team workflow outside the game container.
 
 \subsection{Optional Dependencies}
-% Steamworks integration and related tools.
-
+If the team publishes on Steam, Steam Auto-Cloud can sync the local save
+files through Steam's configuration. A Steamworks SDK or Godot integration
+would be added only if the team chooses features that call the Steamworks
+API directly.
 
 % ---------------------------------------------------------------- DOCKER CONFIGURATION
-
 \section{Docker Configuration}
 
 \subsection{Container Purpose}
-% Explain why Docker would be used.
+Docker gives the team a common environment to import assets, check that the
+game starts, and export a Linux desktop build. These steps run in headless
+mode, which means the game window stays closed. The team opens the exported
+game on a desktop for tests that need a screen, sound, or a controller.
 
 \subsection{Container Requirements}
-% Base image, packages, engine version,
-% and runtime dependencies.
+The proposed image is for 64-bit Linux. It contains the following software
+and project files.
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}X@{}}
+\hline
+\textbf{Item} & \textbf{What goes in the image} \\
+\hline
+Base image & Microsoft's Debian-based .NET SDK image,
+\nolinkurl{mcr.microsoft.com/dotnet/sdk:8.0-bookworm-slim-amd64}.
+It supplies the .NET 8 SDK and the Linux libraries used by .NET. \\
+Setup packages & \texttt{ca-certificates}, \texttt{curl}, and
+\texttt{unzip} for downloading and extracting Godot and its templates
+during the image build. \\
+Godot & The 64-bit Godot 4.6 .NET editor, its bundled \texttt{GodotSharp}
+folder, and .NET export templates from the same patch release as the editor. \\
+Project files & \texttt{project.godot}, \texttt{export\_presets.cfg}, the C\#
+project file, scenes, scripts, and art and audio assets. The export presets
+include a Linux desktop target. \\
+\hline
+\end{tabularx}
 
 \subsection{Docker Compose}
-% Explain the proposed docker-compose.yml
-% configuration.
-
+The \texttt{compose.yaml} file defines a \texttt{game-build} service.
+The service uses a \texttt{Dockerfile} to build the image. It makes the project
+folder available to Godot and maps a \texttt{builds} folder back to
+the host so the team can retrieve the export. The service finishes when its
+build or startup check finishes. Any save files used for testing can be kept
+in a Docker volume so they survive between test runs.
 
 % ---------------------------------------------------------------- REFERENCES
 
 \section{References}
 
 \begin{itemize}
+    \renewcommand{\labelitemi}{$\bullet$}
     \item Team 20 Software Design Document.
     \item Team 20 Software Requirements Specification.
     \item Godot Engine Documentation:
     \url{https://docs.godotengine.org/}
+    \item \href{https://docs.godotengine.org/en/4.6/tutorials/scripting/c_sharp/c_sharp_basics.html}{Godot 4.6 C\# basics}.
+    \item \href{https://docs.godotengine.org/en/4.6/tutorials/editor/command_line_tutorial.html}{Godot 4.6 command-line guide}.
+    \item \href{https://mcr.microsoft.com/en-us/artifact/mar/dotnet/sdk/tag/8.0-bookworm-slim-amd64}{Microsoft .NET 8 SDK container image}.
+    \item \href{https://docs.docker.com/reference/compose-file/volumes/}{Docker Compose volumes}.
+    \item \href{https://partner.steamgames.com/doc/features/cloud}{Steam Cloud documentation}.
 \end{itemize}
 
 \end{document}
