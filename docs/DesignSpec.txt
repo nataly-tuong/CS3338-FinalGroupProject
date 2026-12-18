@@ -1,0 +1,175 @@
+\documentclass{article}
+
+\usepackage{geometry}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{a4paper, margin=1in}
+
+\title{Design Specification \\ 2D ARPG Platformer}
+\author{Team 20}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------- INTRODUCTION
+
+\section{Introduction}
+
+\subsection{Purpose}
+This document provides a detailed explanation of the 2D Action Role-Playing Game's design and development implementation. The document goes over the User Interface, gameplay mechanics, data storage, development tools, packages and dependencies needed, and the Docker overview.
+
+\subsection{Project Overview}
+The project is a 2D Action Role-Playing Game developed using the Godot Engine. The visual style will be made using pixel art, and it will utilize support for both keyboard and controller input.
+The objective of the game is to get to the goal's final boss, while defeating enemies and jump onto environmental obstacles with precision. The gameplay is a side-scrolling platforming hack-and-slash. Players will face against enemies in multiple rooms and face off against a mid-boss that will reward the player with skills and experience points to level up their existing skills. At the end of each level, a huge enemy will attack them and players must test their skills to defeat the boss to finish the level.
+The game will be programmed in GDScript and C\#. The development will take place in the Godot Game Engine.
+
+
+
+% ---------------------------------------------------------------- USER INTERFACE DESIGN
+
+\section{User Interface Design}
+
+\subsection{Start Menu (UI-1)}
+The Start Menu is the first User Interface players will see when first running the game. It provides the option of starting a new game, loading an existing game, options, and quitting the game.
+Using the arrow keys, the W key and the S key, or moving up and down on the control stick, players can scroll through these four options. The current selection will be highlighted and pop out slightly to notify the player of their current selection. When a player hits the confirm key or button, it will initiate the function or screen for that specified option.
+
+\subsection{Load Menu (UI-2)}
+The load menu will include a list of the saved data in local memory and empty save slots. It contains information on the file's name, player's progress and level, current world and level, and total playtime.
+Players can scroll through different save slots with keyboard or controller inputs. and their current selection will be highlighted. If a player selects an existing save file, the system will load the corresponding data and players can begin where they last left off. If a player selects an empty file, it will display a pop-up text box informing the player there is no data in that slot. If players select the arrow on the top left, it will send them back to the Start Menu. 
+
+\subsection{Heads-Up Display (UI-3)}
+The Heads-Up Display (HUD) is the User Interface players will see during gameplay that is shown at the top of the game. The first is the health bar, which will have a progress bar to display the current health. If the health reaches zero, the player will get a game over and be sent back to the level select. Mana is a series of orbs that are divided into sections. Each skill will take up a specified amount of mana, and players will have to strategize when using skills to manage their mana efficiently. Mana is restored based on experience points enemies give when defeated. The EXP is a segment bar that increases based on how many experience points an enemy gives when defeated, and returns to 0 when a player levels up. Each level will require a specified amount of EXP to move on to the next level. Lastly, the money icon will display the amount of currency a player has to spend on weapons or skills. The HUD will also have face button icons which explain what each button's input will achieve.
+
+\subsection{Player Inventory (UI-4)}
+The player inventory allows the player to view their current stats, weapons, and skills. The menu is separated into three sections. The player stats display the health and mana they have available. This also allows player to see how their character's are progression with how many EXP until the next level and the stats of attack and defense. The weapons section allows the player to pick and equip acquired weapons they obtained throughout the game. Weapons that have been yet to be unlocked will be shown as an unclickable silhouette. The skills section allows the player to use their money to acquire new skills based on their current level, review skills already obtained, and use the money to upgrade a skill.
+
+\subsection{Pause Menu (UI-5)}
+The Pause Menu allows the player to temporarily stop the game and view menu options. The game will be blurred and the pause menu will pop up. The menu will provide three options: Continue, Options, and Exit Game. Continue will resume the game and close the Pause Menu. Options will open the menu to adjust game settings, similar to the Options menu on the Start Menu. Exit Game will save the player's progress and leave the game session.
+
+\subsection{Gameplay View (UI-6)}
+The Gameplay View will display the character the player controls and the surrounding environments. The camera will follow the player and keep them in the center of the screen throughout the level until the end. The environment will have different platforms, terrain, and obstacles that players must overcome and navigate through to get to the end of the level. Enemies will appear, and touching the hidden hitbox around them will damage the player, forcing the player to engage in combat. Environmental hazards will be present; when the player touches the ground of these hazards, their health will gradually decrease. The gameplay view will update as the player moves through the different areas and display the level designed by the team.
+
+\subsection{Options Menu}
+The Options Menu allows the player to customize the various game settings to their own preference. The menu can be accessed through the Start Menu or Pause Menu and will be divided into three sections. The Controls section will allow the player to adjust their input settings for keyboards and controllers and remap button inputs. The Audio section will allow for the adjustment of the Master Volume, Music Volume, Sound Effect Volume, and Voice Volume. The Display section will allow the players to adjust brightness and adjust screen sizing.
+
+\subsection{Results Screen}
+At the end of a level, the player will be taken to the Results Screen.  The screen will display each enemy type and how many of them were defeated. Each enemy has a specified value, and each enemy type defeated will multiply that value. Based on the enemies defeated, it will calculate the total score, and a grade of S, A, B, C, D, or F will be shown based on the level's score criteria.
+
+
+% ---------------------------------------------------------------- GAMEPLAY SYSTEMS
+
+\section{Gameplay Systems}
+
+\subsection{Input System}
+% Keyboard and controller support.
+
+\subsection{Movement System}
+% Player movement, jumping, and collisions.
+
+\subsection{Combat System}
+% Attacks, hitboxes, damage, and health.
+
+\subsection{Enemy and Boss System}
+% Enemy encounters, minibosses, and bosses.
+
+\subsection{Progression System}
+% Experience, skills, upgrades,
+% and level progression.
+
+\subsection{Scoring System}
+% Track defeated enemies and calculate ranks.
+
+\subsection{Graphics and Animation System}
+% Character sprites, backgrounds,
+% and animations.
+
+\subsection{Audio System}
+% Background music and sound effects.
+
+
+% ---------------------------------------------------------------- DATA STORAGE
+
+\section{Data Storage}
+
+\subsection{Save and Load System}
+The game will use a local save system for player progress. A JSON file will be stored in Godot's user:// directory. Each save slot will have its own file for players to save multiple sessions. The save file includes current chapter, level, playtime, EXP, money, weapons, unlocked skills, and character stats. The information will be overwritten when a player clears a level and when a player exits the game. In the Load Menu, the player will select a file and the game will retrieve the JSON file for that save slot. The game will then display the saved player's data.
+
+\subsection{Settings Storage}
+The game will store a player's system preferences to ensure consistency over the player's settings choices. The settings will be stored within a configuration file in Godot's user:// directory. The file will contain a player's keyboard and button layout, Master Volume, Music Volume, Sound Effect Volume,  Voice Volume, and display settings. When the game launches, it will retrieve the configuration file and apply to the settings. This file is updated when a player changes the settings and accepts the changes. If no configuration file exists, the game will use the default settings.
+
+\subsection{Optional Cloud Saves}
+The game also supports an optional cloud saving system. Players can save files online to a platform service such as Steam Cloud to allow the player to access the game with multiple devices under the same account. With this feature enabled, the game will synchronize the local save files with the cloud save storage. The purpose is to provide a way for players to keep their save data across multiple devices and not worry about data loss or corruption. This will be implemented if the platform supports cloud save data.
+
+
+% ---------------------------------------------------------------- DEVELOPMENT TOOLS
+
+\section{Development Tools}
+
+\subsection{Godot Engine}
+The Godot Engine will be the primary development tool to program and implement the game. Godot is an open-source game engine and can make 2D environments while handling physics and collision. It can manage animation and UI and will be the base to develop the game's levels, mechanics, and the gameplay systems.
+
+\subsection{Scripting Language}
+The game will utilize GDScript and/or C\# as the primary coding language. The language will be used to implement player movement, combat mechanics, enemy behavior, User Interface interactions, and game progression. 
+
+\subsection{Git and GitHub}
+Git and GitHub will be utilized for version control. It will keep track of all changes made to the game and its source code. Git and GitHub will allow our team to collaborate and work on separate sections of the development. They will be able to take advantage of GitHub's pull requests and branching to work on their own version of the game to provide an efficient workflow.
+
+\subsection{Jira}
+Jira will be used as a project management tool to organize tasks. Team members will be assigned different tasks and deadlines to maintain steady development progress. This will help with team coordination, responsibilities, deadlines, and tracking milestones.
+
+\subsection{TestRail}
+TestRail will provide monitoring of the game's testing process. The team will create test cases, monitor the progress, and record the results. This will ensure quality and assurance for our players and help discover any errors or bugs in the code. 
+
+
+% ---------------------------------------------------------------- PACKAGES AND DEPENDENCIES
+
+\section{Packages and Dependencies}
+
+\subsection{Required Software}
+% Godot Engine and required runtime software.
+
+\subsection{Built-in Engine Libraries}
+% Input, physics, rendering, animation,
+% audio, and JSON functionality.
+
+\subsection{External Dependencies}
+% Any additional packages or libraries.
+
+\subsection{Optional Dependencies}
+% Steamworks integration and related tools.
+
+
+% ---------------------------------------------------------------- DOCKER CONFIGURATION
+
+\section{Docker Configuration}
+
+\subsection{Container Purpose}
+% Explain why Docker would be used.
+
+\subsection{Container Requirements}
+% Base image, packages, engine version,
+% and runtime dependencies.
+
+\subsection{Docker Compose}
+% Explain the proposed docker-compose.yml
+% configuration.
+
+
+% ---------------------------------------------------------------- REFERENCES
+
+\section{References}
+
+\begin{itemize}
+    \item Team 20 Software Design Document.
+    \item Team 20 Software Requirements Specification.
+    \item Godot Engine Documentation:
+    \url{https://docs.godotengine.org/}
+\end{itemize}
+
+\end{document}
