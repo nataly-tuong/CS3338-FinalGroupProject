@@ -1,0 +1,176 @@
+\documentclass{article}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\geometry{a4paper, margin=0.5in}
+
+\newcommand{\gametitle}{2D ARPG Platformer}
+\newcommand{\sddversion}{1.0}
+\newcommand{\documentdate}{December 10, 2026}
+
+\begin{document}
+
+%Cover Page
+\hypersetup{pageanchor=false}
+\newgeometry{margin=0.8in}
+\begin{titlepage}
+    \centering
+    \vspace*{0.22\textheight}
+
+    {\LARGE\bfseries Software Design Document\par}
+    \vspace{1em}
+    {\Large \gametitle\par}
+    \vspace{0.75em}
+    {\large Snapshot 1 --- Version \sddversion\par}
+
+    \vfill
+
+    {\large Team 20\par}
+    \vspace{0.5em}
+    Leonardo Banuelos, Arnold Ceballos, Jancarlos Garcia,\\
+    Kasumi Takai, Nataly Tuong\par
+    \vspace{1em}
+    \documentdate\par
+\end{titlepage}
+\restoregeometry
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Version Description}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Version Number} & \textbf{Description} & \textbf{Date Added} \\
+\hline
+1.0.0 & Created Repository on GitHub & 12/7/2026\\
+\hline
+1.0.1 & Created SDD & 12/10/2026\\
+\hline
+1.0.2 & Created SRS & 12/10/2026\\
+\hline
+1.0.3 & Began working on presentation & 12/12/2026\\
+\hline
+\end{tabular}
+\caption{Version Descriptions}
+\end{table}
+
+\clearpage
+\section{Introduction}
+\subsection{Purpose}
+This document is meant to help organize the overview and system structure of the game. Demonstrating the components and player interactivity with the software. This document serves as a reference for developers to follow and understand
+the technical components of this project.
+
+\subsection{Audience}
+The audience for this document is the development team, the gameplay designers, and the project managers. It provides the developers with technical knowledge to aid in navigating development on the Godot engine and architecture. For gameplay designers,
+it provides the design of the system and components to design a mechanic that supports player interactions. Project managers utilizes this document to manage deadlines and plan accordingly tasks needed to be complete.
+
+\subsection{Overview}
+A side-scrolling hack-and-slash game: defeat rooms of enemies, requiring active combat and platforming to reach a midboss, defeat a miniboss for additional stats/skills, reach the end of the level to fight the boss of the level, defeat it to end the level
+
+\clearpage
+\section{System Architecture}
+\subsection{Workflow}
+The user would begin by launching the game from their local storage. Then they will reach the main menu on the title screen and click \emph{New Game} or \emph{Load Game}. When \emph{New Game} is chosen, the player will start the game from the beginning; when \emph{Load Game} is chosen, the player will select a saved game from the Load Menu and continue from that save.
+Gameplay will read player input from the keyboard or a controller and process the code for the game and update visuals to accomondate for attacks players what to acheive. The game will respond with animation and decreasing
+enemy health until it is empty, and the enemy disappears. Players will continue to attack until they beat the boss at the end of each level. At the end of each level, points collected from how many enemies they defeated will be collected, and players will be given a rank based on how many
+enemies were defeated. Then the players can proceed with the next level.
+
+\subsection{Components}
+The Client side of the game will include a User Interface that will display health, menus, settings, and level select. The input system is based on what buttons the player presses on the keyboard or controller to influence what events occur on screen. Graphics will render the characters and
+background elements the players pass by. Audio will handle background music, sound effects, and menu effects based on player input and actions. The gameplay algorithm will handle accepting input and translating it to different actions the character takes based on the design of
+the gameplay mechanics. The combat will track how much damage an enemy takes when hit, how strong enemy attacks are, and hitboxes the player, enemy, and attacks use up. The progression system helps tracking where the player is in the story as well as the skills received in levels. Scoring tracks how many enemies are defeated to give players a rank at the end of each level. The save system will keep track of the player's progress and allow the player to return to the point by loading in the game.
+
+\clearpage
+\section{User Interface}
+
+\subsection{Using the System}
+
+\paragraph{Start Menu and Load Menu (UI-1 and UI-2).}
+The Start Menu offers \emph{New Game}, \emph{Load Game}, \emph{Options},
+and \emph{Quit Game}. A highlighted box and a floating arrow indicate the
+selected option. Confirming a selection plays a sound and animates the
+selection. Starting a new game or loading a save fades into the next
+scene. The Load Menu shows each saved game's progress, play time, and
+current chapter graphic.
+
+\paragraph{Heads-Up Display (UI-3).}
+The HUD overlays the gameplay view. It displays health as a segmented bar,
+mana as divided orbs, experience as a smaller segmented bar, and money as
+a number next to an icon. Available actions are arranged in a controller
+face-button layout. The HUD updates as the player's values change.
+
+\paragraph{Inventory (UI-4).}
+The inventory displays numerical player stats, such as health and mana,
+and groups weapons and skills in separate areas. Unlocked weapons and
+skills are visible, and silhouettes indicate locked entries.
+
+\paragraph{Pause Menu and Options (UI-5).}
+The Pause Menu blurs the gameplay view and offers \emph{Continue},
+\emph{Options}, and \emph{Exit Game}. \emph{Continue} resumes gameplay.
+The Start Menu and Pause Menu open the same Options screen for control,
+audio, display, and gameplay settings.
+
+\paragraph{Gameplay View (UI-6).}
+The camera follows the player through rooms with platforms, enemies, and
+hazards. Godot's Input Map will let keyboard keys and controller buttons
+trigger the same gameplay actions. The results screen displays the
+earned rank after the final boss is defeated.
+
+\subsection{Database Design and Explanation}
+The proposed save system uses one JSON file per save slot in Godot's
+\texttt{user://} directory. Each save stores chapter and level progress,
+play time, experience, money, and acquired weapons, skills, and stat
+upgrades. The Load Menu reads each slot's progress and play time and uses
+the chapter identifier to select its graphic.
+
+The proposed save point is the end of each completed level. The save
+system records the completed level and the point at which the next
+session should resume. Temporary encounter data, such as enemy health and
+attacks in progress, stays in memory during play. The game stores
+settings separately so the same preferences apply across save slots.
+
+Local saves and the Load Menu use files on the player's device. The SRS
+describes cloud saves and anonymized gameplay statistics as optional.
+If enabled, cloud saves would go through the platform's service, and
+gameplay statistics would be handled separately from local saves and
+collected only with player consent.
+
+
+\clearpage
+\section{Glossary}
+\noindent\begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Acronym or Label} & \textbf{Definition} \\
+    \midrule
+    2D & Two-dimensional \\
+    ARPG & Action role-playing game \\
+    HUD & Heads-up display. The player information overlaid on the gameplay view. \\
+    JSON & JavaScript Object Notation. A text format for structured save data. \\
+    SDD & Software Design Document \\
+    SRS & Software Requirements Specification \\
+    UI & User interface \\
+    \bottomrule
+\end{tabularx}
+
+\clearpage
+\section{References}
+\begin{itemize}
+    \renewcommand{\labelitemi}{$\bullet$}
+    \item Team 20. \emph{Software Requirements Specification}, Snapshot 1,
+          version 1.0. See \texttt{Group20\_SRS.tex}.
+    \item Godot Engine documentation.
+          \href{https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html}
+          {Using InputEvent}.
+    \item Godot Engine documentation.
+          \href{https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html}
+          {Saving games}.
+\end{itemize}
+
+\end{document}
