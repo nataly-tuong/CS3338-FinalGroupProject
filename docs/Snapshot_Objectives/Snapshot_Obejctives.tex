@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat*{\section}{\Large\bfseries}
+
+\title{\textbf{Snapshot Objectives}\\ \large 2D ARPG Platformer}
+
+\begin{document}
+
+\maketitle
+
+\section*{Snapshot 1: Documentation and Basic Gameplay}
+The goal is planning the game and having a basic playable version.
+
+\begin{itemize}
+    \item Create the GitHub repository so the development team can collaborate.
+    \item Set up Jira so tasks and deadlines can be assigned.
+    \item Create the SRS. It covers the user interface, software interfaces, and legal and ethical considerations.
+    \item Create the SDD. It covers the system architecture, user interface, and save files.
+    \item Make the workflow diagram.
+    \item Set up the Godot project.
+    \item Implement player movement, the platforms, and a camera. The camera follows the player.
+    \item Implement combat. Implement attacks, hitboxes, and damage.
+    \item Make a Start Menu where New Game and Quit are functional.
+\end{itemize}
+
+\section*{Snapshot 2: A Functional Level}
+The goal here is a level that's fully playable.
+\begin{itemize}
+    \item Build the level with rooms of enemies, platforming, and hazards.
+    \item Add the HUD with health, mana, EXP, money, and the available actions. Mana is a set of orbs and it's restored from defeating enemies.
+    \item Add a game over when health reaches zero.
+    \item Add the midboss. The player gains skills and EXP when defeating it.
+    \item Add the boss at the end of the level, defeating it completes the level.
+    \item Show the results screen which shows each enemy type and how many were defeated.
+\end{itemize}
+
+\section*{Snapshot 3: Save States}
+The goal is that the player should be able to stop, save, and resume progress.
+\begin{itemize}
+    \item Add Pause Menu with Continue, Options, and Exit Game. Exit Game saves before leaving.
+    \item Add Inventory. It displays the player's stats, weapons, and skills. Silhouettes are present for the weapons that are locked. Skills can be bought and upgraded with money.
+    \item Add an Options menu. The submenus are controls, audio, and display. It's accessible through the Start Menu and the Pause Menu.
+    \item Save the settings to a config file.
+    \item Save progress to a JSON file.
+    \item Add a Load Menu. It shows the file name, level, progress, and playtime. Picking an empty slot shows a message that there's no data.
+\end{itemize}
+
+\section*{Snapshot 4: Final Version}
+The goal is to refine and test the game in iterations alongside updating appropriate documentation.
+\begin{itemize}
+    \item Add remaining animations, background music, and sound effects.
+    \item Add the anonymous data collection agreement.
+    \item Test the whole game with a keyboard and a controller. The test cases and results are tracked through TestRail.
+    \item Add cloud saves if the platform supports it such as with Steam Cloud.
+    \item Update the SRS and the SDD with adjustments made to the game and or its scopes.
+    \item Put together a full demo of the game.
+\end{itemize}
+
+\end{document}
