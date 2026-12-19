@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% Jira link: replace the blank line with \url{your Jira link}
+\newcommand{\jiralink}{\underline{\hspace{9cm}}}
+
+\title{README / User Manual \\ \large 2D ARPG Platformer}
+\author{Team 20 \\ Leonardo Banuelos, Arnold Ceballos, Jancarlos Garcia, Kasumi Takai, Nataly Tuong}
+\date{December 18, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Project Overview}
+Our project is a 2D side-scrolling hack and slash game. The player fights through rooms of enemies using combat and platforming, beats a midboss to get new stats and skills, and then fights the boss at the end of the level. Beating the boss finishes the level. We are planning to build the game in the Godot engine.
+
+The game does not have an official name yet, so for now we are calling it ``2D ARPG Platformer.''
+
+\section{Jira}
+We used Jira to plan our tasks and track who was working on what. \\
+Jira board: \jiralink
+
+\section{Objectives}
+\begin{enumerate}
+    \item Design a 2D game with combat and platforming that feels responsive to play.
+    \item Build a level structure with enemy rooms, a midboss, and a final boss.
+    \item Add a progression system where the player gets new stats and skills.
+    \item Create clear menus and a HUD that show health, mana, experience, and money.
+    \item Add a save system so players can continue from where they left off.
+    \item Support both keyboard and controller input.
+    \item Keep player data private and only collect gameplay stats if the player agrees.
+\end{enumerate}
+
+\section{Goals and Why It's Needed}
+A lot of action games are either too complicated for new players or too simple to stay interesting. Our goal is to make a game that is easy to pick up but still has depth through its combat and progression. Beating midbosses to unlock new skills gives players a reason to keep going and get better.
+
+This project also let our team go through the full software engineering process: writing requirements, designing the system, planning in Jira, and testing in TestRail, the same way a real development team would.
+
+\section{How to Download or Access}
+
+\subsection{Project Documents}
+All of our documents are in our GitHub repository. To get them:
+\begin{enumerate}
+    \item Go to the repository on GitHub.
+    \item Click the green \textbf{Code} button and choose \textbf{Download ZIP}, or clone it with: \\
+    \texttt{git clone <repository link>}
+    \item Open the \texttt{.tex} files in Overleaf, or build them yourself with \texttt{pdflatex} (run it twice so the table of contents shows up).
+\end{enumerate}
+
+\subsection{The Game}
+There is no playable version yet. Once the game is built, the plan is:
+\begin{enumerate}
+    \item Download the game from the GitHub releases page or a platform like Steam.
+    \item Install and launch it on your computer.
+    \item Choose \textbf{New Game} to start from the beginning, or \textbf{Load Game} to continue a save.
+\end{enumerate}
+
+\section{How to Play}
+This is a quick summary. The full controls, menus, and troubleshooting tips are in the User Manual (\texttt{Group20\_UserManual.tex}).
+\begin{itemize}
+    \item Move, jump, and attack with the keyboard or a controller.
+    \item Defeat the enemies in each room to move forward.
+    \item Beat the midboss to get new stats and skills.
+    \item Beat the boss at the end of the level to finish it.
+    \item Open the pause menu to continue, change options, or exit the game.
+\end{itemize}
+
+\section{Repository Contents}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{File} & \textbf{Description} \\
+\hline
+\texttt{README.tex} & This file: overview, objectives, and how to access the project \\
+\hline
+\texttt{Group20\_SRS.tex} & Software Requirements Specification: what the game needs to do \\
+\hline
+\texttt{Group20\_SDD.tex} & Software Design Document: how we plan to build it \\
+\hline
+\texttt{Group20\_DesignSpec.tex} & Design Specification: breakdown of every screen and system, plus the packages, dependencies, and Docker setup needed to build the game \\
+\hline
+\texttt{Group20\_UserManual.tex} & User Manual: how to install the game, the controls, menus, and how to play \\
+\hline
+\texttt{Group20\_Workflow.tex} & Workflow: high-level diagram of how the player uses the game, where data goes, and who has access \\
+\hline
+\end{tabularx}
+
+\end{document}
