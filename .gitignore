@@ -7,9 +7,6 @@
 #User-manual
 docs/User_Manual
 
-#all files with a '-'
-*-*
-
 #styles.css
 src/styles.css
 
