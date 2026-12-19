@@ -1,0 +1,164 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\title{User Manual \\ \large 2D ARPG Platformer}
+\author{Team 20 \\ Leonardo Banuelos, Arnold Ceballos, Jancarlos Garcia, Kasumi Takai, Nataly Tuong}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+This manual explains how to install and play our game, 2D ARPG Platformer. It is a 2D side-scrolling hack and slash game where you fight through rooms of enemies, beat a midboss to get new skills and stats, and then fight the boss at the end of each level.
+
+\noindent\textbf{Note:} The game is still in the design stage, so this manual describes how the game is planned to work. The controls and screens may change once the game is built.
+
+\section{System Requirements}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Requirement} & \textbf{Details} \\
+\hline
+Operating system & Windows 10 or newer, or Linux \\
+\hline
+Controls & Keyboard, or any controller supported by Steam or your computer \\
+\hline
+Storage & Enough space for the game files and save files \\
+\hline
+Internet & Not needed to play. Only needed for optional Steam Cloud saves \\
+\hline
+\end{tabularx}
+
+\section{Installing and Launching the Game}
+\subsection{From GitHub}
+\begin{enumerate}
+    \item Go to our GitHub repository and open the \textbf{Releases} page.
+    \item Download the version for your computer (Windows or Linux).
+    \item Unzip the file into any folder.
+    \item Double-click the game file to start it.
+\end{enumerate}
+
+\subsection{From Steam (if released there)}
+\begin{enumerate}
+    \item Find the game in your Steam library.
+    \item Click \textbf{Install}, then \textbf{Play}.
+\end{enumerate}
+
+\section{Controls}
+These are the planned default controls. You can change them in the Options menu.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Action} & \textbf{Keyboard} & \textbf{Controller} \\
+\hline
+Move & A / D or Left / Right arrows & Left stick or D-pad \\
+\hline
+Move through menus & W / S or Up / Down arrows & Left stick or D-pad \\
+\hline
+Jump & Space & A (bottom button) \\
+\hline
+Attack & J & X (left button) \\
+\hline
+Use skill & K & Y (top button) \\
+\hline
+Confirm (menus) & Enter & A (bottom button) \\
+\hline
+Back (menus) & Backspace & B (right button) \\
+\hline
+Inventory & I & Select / View \\
+\hline
+Pause & Esc & Start / Menu \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Menus}
+\subsection{Start Menu}
+This is the first screen you see. Use up and down to pick an option and press confirm.
+\begin{itemize}
+    \item \textbf{New Game:} starts the game from the beginning.
+    \item \textbf{Load Game:} opens the Load Menu so you can continue a save.
+    \item \textbf{Options:} opens the settings.
+    \item \textbf{Quit Game:} closes the game.
+\end{itemize}
+
+\subsection{Load Menu}
+Shows your save slots. Each save shows your progress, play time, and current chapter. Pick a save and press confirm to keep playing from where you left off. Picking an empty slot shows a message that there is no data there. Select the back arrow to go back to the Start Menu.
+
+\subsection{Options Menu}
+You can open Options from the Start Menu or the Pause Menu.
+\begin{itemize}
+    \item \textbf{Controls:} change which keys or buttons do each action.
+    \item \textbf{Audio:} change Master, Music, Sound Effects, and Voice volume.
+    \item \textbf{Display:} change brightness and screen size.
+\end{itemize}
+Your settings are saved and stay the same every time you open the game.
+
+\subsection{Pause Menu}
+Press pause during gameplay to stop the game.
+\begin{itemize}
+    \item \textbf{Continue:} goes back to the game.
+    \item \textbf{Options:} opens the settings.
+    \item \textbf{Exit Game:} saves your progress and leaves the game.
+\end{itemize}
+
+\section{Playing the Game}
+\subsection{Goal}
+Each level is made of rooms full of enemies. Beat the enemies to move forward, defeat the midboss to unlock a new skill and stats, and then beat the boss at the end to finish the level.
+
+\subsection{The HUD}
+The HUD is shown at the top of the screen while you play:
+\begin{itemize}
+    \item \textbf{Health:} the segmented bar. If it reaches zero, you get a game over and go back to level select.
+    \item \textbf{Mana:} the orbs. Using a skill uses up mana. You get mana back by defeating enemies.
+    \item \textbf{EXP:} the small bar. It fills up as you defeat enemies. When it is full you level up and your stats go up.
+    \item \textbf{Money:} the number next to the money icon. Use it to buy and upgrade skills.
+    \item \textbf{Button icons:} show what each button does.
+\end{itemize}
+
+\subsection{Combat}
+Walk up to an enemy and press attack. Enemies disappear when their health reaches zero and drop EXP and money. Touching an enemy or getting hit by its attack lowers your health. Watch out for hazards on the ground too, since standing on them slowly lowers your health.
+
+\subsection{Inventory}
+Press the inventory button to open it. It has three sections:
+\begin{itemize}
+    \item \textbf{Stats:} your health, mana, attack, defense, and how much EXP you need for the next level.
+    \item \textbf{Weapons:} pick a weapon to equip it. Weapons you haven't unlocked yet show as silhouettes.
+    \item \textbf{Skills:} buy new skills or upgrade the ones you have using money.
+\end{itemize}
+
+\subsection{Results Screen}
+After you beat the level boss, the Results Screen shows how many of each enemy you defeated, your total score, and your rank (S, A, B, C, D, or F). Then you can go on to the next level.
+
+\section{Saving}
+The game saves automatically when you finish a level and when you choose Exit Game from the Pause Menu. Saves are stored on your computer, one file for each save slot. If you play on Steam and have Steam Cloud turned on, your saves are also synced so you can play on another computer.
+
+\section{Privacy}
+The game does not collect any personal information. If you agree to it, the game can send anonymized gameplay stats, like crash reports and play time, to our team to help fix bugs. You can say no and the game will not send anything.
+
+\section{Troubleshooting}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Problem} & \textbf{What to try} \\
+\hline
+Controller doesn't work & Plug it in before starting the game, or check that Steam Input is turned on \\
+\hline
+My save is missing & Make sure you finished the level or used Exit Game before closing. Closing the window in the middle of a level does not save \\
+\hline
+No sound & Check the volume in Options and on your computer \\
+\hline
+Game looks too dark & Turn up the brightness in Options $\rightarrow$ Display \\
+\hline
+My controls are messed up & Change them back in Options $\rightarrow$ Controls \\
+\hline
+\end{tabularx}
+
+\section{Contact}
+If you find a bug or need help, open an issue on our GitHub repository.
+
+\end{document}
