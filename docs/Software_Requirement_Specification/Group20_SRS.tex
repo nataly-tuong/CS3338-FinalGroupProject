@@ -1,0 +1,164 @@
+\documentclass{article}
+\usepackage{graphicx}
+
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage[pass]{geometry}
+\usepackage{titlesec}
+
+\usepackage{color}
+\titleformat*{\section}{\huge\bfseries}
+\titleformat*{\subsection}{\LARGE\bfseries}
+
+\title{SRS}
+\author{Prepared by Arnold Ceballos, Jancarlos Garcia, Kasumi Takai, Leonardo Banuelos, Nataly Tuong \\}
+\date{December 2026}
+
+\begin{document}
+
+\def\myversion{1.0}
+\date{}
+
+\begin{flushright}
+    \begin{bfseries}
+        \vspace{1.5cm}
+        \Huge{SOFTWARE REQUIREMENTS\\ SPECIFICATION}\\
+        \vspace{1.5cm}
+        for\\
+        \vspace{1.5cm}
+        2D ARPG platformer\\
+        \vspace{1.5cm}
+        \LARGE{Version \myversion}\\
+        \vspace{1.5cm}
+        Prepared by Arnold Ceballos, Jancarlos Garcia, Kasumi Takai, Leonardo Banuelos, Nataly Tuong \\
+
+        \vspace{1.5cm}
+        California State University, Los Angeles
+        \today\\
+    \end{bfseries}
+\end{flushright}
+
+\newpage
+\newgeometry{margin=1in}
+
+\tableofcontents
+
+\newpage
+
+%starting version history table
+\section{Version History}
+
+\begin{center}
+\begin{tabular}{|c|l|c|}
+    \hline
+    \textbf{Version Number} & \textbf{Description} & \textbf{Date (MM/DD/YYYY)} \\
+    \hline
+    Ver.1.0 & doc outline created & 12/07/2026\\
+    \hline
+    Ver 2.0 & expanded UI section to include up to date game info & 2/08/2027 \\
+    \hline
+    ver 3.0 & introduced save states and associated concerns & 04/08/2027 \\
+    \hline
+    Ver 4.0 & Final version of the document, up to date with all concerns of design & 06/02/2027 \\
+    \hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+
+\section{Introduction}
+
+\subsection{Purpose of the Document}
+The purpose of this document is to define the requirements for [Game Name]. This document describes the system's intended users, product scope, system features, functional requirements, interface requirements, nonfunctional requirements, and future enhancements.
+
+\subsection{Intended Audience}
+This SRS is intended for the following audiences:
+
+\begin{itemize}
+    \item \textbf{Developers}: Should focus on the system features, functional requirements, interface requirements, and level requirements.
+    \item \textbf{Testers}: Should focus on the functional requirements, performance requirements, and software quality attributes.
+    \item \textbf{Stakeholders}: Should focus on the project scope, user classes, and the combat and progression requirements.
+\end{itemize}
+
+\subsection{Overview of the Software}
+[Game Name] is a 2D side scrolling hack and slash game in which the player fights through rooms of enemies using active combat and platforming to reach a midboss, defeats it for additional stats and skills, then reaches the end of the level to fight its boss. Defeating the boss completes the level. The game will be built using a 2D engine with a scripting layer for combat and level data. 
+
+\newpage
+\section{External Interface Requirements}
+
+\subsection{User Interface}
+UI-1 (Start Menu): \newline
+The game will start with a typical start menu. Showing a selection of options consisting of \emph{New Game}, \emph{Load Game}, \emph{Optons}, and \emph{Quit Game}. The currently selected menu option is shown by highligting a box around it and a floating arrow cursor will point at the currently selected option. When the player confirms their option, a confirmation noise will play, the arrow will get spin and point into the selected option and the highlighted box will blink. Following \emph{New Game} or the confirmation of a save to load the screen will fade to black and enter the next scene. If \emph{Options} is selected, a new menu with the same style will open showing all the user, audo, display, and game options. The player's cursor can hover and interact with each option to set their values.
+\newline
+
+\noindent UI-2 (Load Menu): \newline
+Upon the player selecting the \emph{Load Game} option on the \emph{Start Menu}, a new menu will open replacing the \emph{Start Menu}. Shown will be the players saved games, each containing information about game progress, play time, and a graphic showing the players current chapter. The selector is the same as the \emph{Start Menu}
+\newline
+
+\noindent UI-3 (Mid Gameplay Player Info UI)
+During gameplay segments, the players immediately needed information will be readily available to view above the active gameplay. Info presented includes \textbf{Health}, presented as a segmented bar; \textbf{Mana} (MP, Magic, SP, to name alternate names) presented as several orbs with splits halfway through them; \textbf{EXP} (XP, also known as experience points) presented as another small segmented bar; \textbf{Money} presented as a number following a money icon; Available actions, presented in a standard controller face button setup.
+\newline
+
+\noindent UI-4 (Player Inventory)
+A menu split into sections based on each category of item or stat. One section will contain and display numerical player stats, including Health, Mana, and more. Other sections will contain either available or silhouettes of weapons and skills. 
+\newline
+
+\noindent UI-5 (Pause Menu)
+A layer blurring the gameplay view will appear, presenting 3 options similar in style to UI-1 (Start Menu). Said options given are: \emph{``Continue''. ``Options'', ``Exit Game''}. Selecting Options will present the \emph{``Options''} from UI-1 (Start Menu). 
+\newline
+
+\noindent UI-6 (Gameplay View)
+The player character, attempted to stay centered within the view (camera), appears above the level terrain; interactable solid terrain, some of which may be one way, that the player can collide with. Also appearing are enemies and hazards on the same terrain. The player character is directly controlled by the player via the controller, affecting the position and actions of said character. 
+
+\subsection{Software Interfaces}
+
+\noindent SI-1 (Steam/launcher API)
+Depending on where the game is bought / hosted. Platforms like steam provide an API for use to access/display game achievements, steam cloud saves, and steam controller interfaces for universal controller support.
+\newline
+
+\noindent SI-2 (Controller Drivers)
+Controller drivers, typically handled by the engine, are needed to use a controller to communicate and control the game.
+\newline
+
+\newpage
+\section{Legal and Ethical Considerations}
+
+\subsection{Data Storage and Privacy}
+The game will be ran locally on the player's device, therefore the storage used is for the game's resources and assets. No  personally identifiable information is collected. 
+\newline
+
+\noindent There's no collection or transmission of data unless the user optionally chooses to allow gameplay statistics. Gameplay statistics only contain anonymized information for in game data such as crash reports, error logs, play time, progress, and other related gameplay records. This information may be shared with developers and no other third-parties to troubleshoot issues and improve the game.
+\newline
+
+\noindent If there are cloud saves such as on Steam, data related to achievements and progress are handled through the platform's existing services and privacy policies. 
+
+\subsection{Legal and Ethical Issues}
+
+\noindent The player may need to optionally read and allow anonymized statistics collection through our TOS. The player would have already consented to the other services' or drivers' TOS and EULAs. As long as data is kept anonymized and only collected when the TOS for collection is accepted  no issues should arrise. 
+\newline
+
+\noindent Player data is protected by being anonymized and stored securely in databases with the proper security measures taken.
+
+\newpage
+
+%starting glossary table
+\section{Glossary}
+
+\begin{center}
+\begin{tabular}{|c|p{11cm}|}
+    \hline
+    \textbf{Acronym} & \textbf{Definition} \\
+    \hline
+    2D & Two-Dimensional \\
+    \hline
+    EXP / XP & Experience Points \\
+    \hline
+    MP / SP & Magic Points / Skill Points; alternate names for Mana \\
+    \hline
+    UI & User Interface \\
+    \hline
+\end{tabular}
+\end{center}
+
+\end{document}
